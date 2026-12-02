@@ -1,0 +1,190 @@
+.dock {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  font-family: var(--font-dm-sans, system-ui, -apple-system, sans-serif);
+}
+
+.dock[data-input-modality="pointer"] :focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.dock :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  .dock :focus {
+    outline: 2px solid Highlight !important;
+  }
+}
+
+.light {
+  --sw-bg: rgba(252, 250, 246, 0.94);
+  --sw-border: rgba(24, 21, 18, 0.18);
+  --sw-fg: #181512;
+  --sw-muted: #524b43;
+  --sw-active-bg: #181512;
+  --sw-active-fg: #fcfaf6;
+  --sw-hover: rgba(24, 21, 18, 0.08);
+  --sw-shadow: 0 10px 28px rgba(15, 12, 9, 0.16), 0 2px 6px rgba(15, 12, 9, 0.1);
+}
+
+.dark {
+  --sw-bg: rgba(18, 17, 16, 0.92);
+  --sw-border: rgba(245, 240, 232, 0.22);
+  --sw-fg: #f5f0e8;
+  --sw-muted: #bdb5aa;
+  --sw-active-bg: #f5f0e8;
+  --sw-active-fg: #121110;
+  --sw-hover: rgba(245, 240, 232, 0.12);
+  --sw-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 999px;
+  border: 1px solid var(--sw-border);
+  background: var(--sw-bg);
+  color: var(--sw-fg);
+  box-shadow: var(--sw-shadow);
+  backdrop-filter: blur(12px);
+}
+
+.dock .toggleBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--sw-fg);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.dock .toggleBtn:hover {
+  background: var(--sw-hover);
+}
+
+.barLabel {
+  line-height: 1;
+}
+
+.morphV {
+  transform-origin: 6px 6px;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
+}
+
+.morphVHidden {
+  transform: scaleY(0);
+  opacity: 0;
+}
+
+.numGroup {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.dock .numBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--sw-muted);
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.dock .numBtn:hover {
+  background: var(--sw-hover);
+  color: var(--sw-fg);
+}
+
+.dock .numBtnActive {
+  background: var(--sw-active-bg);
+  color: var(--sw-active-fg);
+}
+
+.dock .numBtnActive:hover {
+  background: var(--sw-active-bg);
+  color: var(--sw-active-fg);
+}
+
+.drawer {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 196px;
+  padding: 6px;
+  border-radius: 14px;
+  border: 1px solid var(--sw-border);
+  background: var(--sw-bg);
+  color: var(--sw-fg);
+  box-shadow: var(--sw-shadow);
+  backdrop-filter: blur(12px);
+}
+
+.dock .drawerItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--sw-fg);
+}
+
+.dock .drawerItem:hover {
+  background: var(--sw-hover);
+}
+
+.dock .drawerItemActive {
+  background: var(--sw-active-bg);
+  color: var(--sw-active-fg);
+  font-weight: 600;
+}
+
+.drawerNum {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.72;
+}
+
+@media (pointer: coarse) {
+  .dock .toggleBtn,
+  .dock .numBtn,
+  .dock .drawerItem {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .morphV,
+  .numBtn {
+    transition: none;
+  }
+}

@@ -12,6 +12,6 @@ export default async function LocalComparePage({ searchParams }: {
     return { condition: typeof condition === "string" && localRuns.some((run) => run.condition === condition) ? condition : fallback, iteration };
   };
   return <LocalCompare runs={localRuns}
-    initialLeft={selection("left", "local-personal-80-astra")}
-    initialRight={selection("right", "upstream-astra-gemini")} />;
+    initialLeft={selection("left", "local-personal-80-astra-raster")}
+    initialRight={selection("right", "local-personal-80-astra")} />;
 }

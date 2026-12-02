@@ -1,5 +1,20 @@
 [
   {
+    "condition": "local-personal-80-astra-raster",
+    "label": "Your frontend skill · v8.0 Phase 2 (GPT-6.2 Astra · Procedural + Raster)",
+    "model": "GPT-6.2 Astra",
+    "reasoning": "xhigh",
+    "source": "/local/source/local-personal-80-astra-raster",
+    "revision": "v8.0-phase2-procedural-raster",
+    "iterations": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
     "condition": "local-personal-80-astra",
     "label": "Your frontend skill · v8.0 (GPT-6.2 Astra · Procedural)",
     "model": "GPT-6.2 Astra",

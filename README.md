@@ -53,6 +53,6 @@ Running fresh model generations is the main cost behind WhichAI.dev. If the gall
 ## Fork skill comparisons
 
 Open `/local/compare` for the fork's custom skill comparison runs side by side with upstream baselines, including:
-- **GPT-6.2 Astra (`xhigh`) + `frontend-ui-engineering` v8.0 (Phase 1 Procedural)** compared directly against upstream Base Astra, Anthropic `frontend-design`, and Google `gemini-frontend-design` Astra runs.
+- **GPT-6.2 Astra (`xhigh`) + `frontend-ui-engineering` v8.0 — Phase 1 (Procedural) & Phase 2 (Procedural + Bespoke Raster)** compared directly against upstream Base Astra, Anthropic `frontend-design`, and Google `gemini-frontend-design` Astra runs.
 - **Gemini 4 Neon (`xhigh`) + `frontend-ui-engineering` v7.1** compared directly against upstream's Base Neon, Anthropic `frontend-design`, and Google `gemini-frontend-design` Neon runs.
 - Eight carried-forward **GPT-6.1 Sol (`medium`)** runs compared across personal and community skill baselines.
