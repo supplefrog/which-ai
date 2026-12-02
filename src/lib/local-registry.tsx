@@ -4,6 +4,7 @@ type RunModule = { PageOne: ComponentType; PageTwo: ComponentType; PageThree: Co
 
 // Each document loads only its candidate, including that candidate's CSS.
 export const localRegistry: Record<string, () => Promise<RunModule>> = {
+  "local-personal-80-astra": () => import("@/variants/local-personal-80-astra/gpt-6.2-astra/source/Designs"),
   "local-personal-71-neon": () => import("@/variants/local-personal-71-neon/gemini-4-neon/source/Designs"),
   "local-addy": () => import("@/variants/local-addy/gpt-6.1-sol/source/Designs"),
   "local-emil": () => import("@/variants/local-emil/gpt-6.1-sol/source/Designs"),

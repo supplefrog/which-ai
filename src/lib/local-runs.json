@@ -1,5 +1,68 @@
 [
   {
+    "condition": "local-personal-80-astra",
+    "label": "Your frontend skill · v8.0 (GPT-6.2 Astra · Procedural)",
+    "model": "GPT-6.2 Astra",
+    "reasoning": "xhigh",
+    "source": "/local/source/local-personal-80-astra",
+    "revision": "v8.0-phase1-procedural",
+    "iterations": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "condition": "upstream-astra-gemini",
+    "label": "Upstream · GPT-6.2 Astra (Gemini design skill)",
+    "model": "GPT-6.2 Astra",
+    "reasoning": "xhigh",
+    "source": "https://github.com/google-gemini/demolab",
+    "revision": "upstream",
+    "previewBase": "/preview/with-gemini-design-skill/gpt-6.2-astra",
+    "iterations": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "condition": "upstream-astra-base",
+    "label": "Upstream Base · GPT-6.2 Astra (no skill)",
+    "model": "GPT-6.2 Astra",
+    "reasoning": "xhigh",
+    "source": null,
+    "revision": "upstream",
+    "previewBase": "/preview/without-design-skill/gpt-6.2-astra",
+    "iterations": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "condition": "upstream-astra-anthropic",
+    "label": "Upstream · GPT-6.2 Astra (Anthropic skill)",
+    "model": "GPT-6.2 Astra",
+    "reasoning": "xhigh",
+    "source": "https://github.com/anthropics/claude-code/tree/main/plugins/frontend-design",
+    "revision": "upstream",
+    "previewBase": "/preview/with-design-skill/gpt-6.2-astra",
+    "iterations": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
     "condition": "local-personal-71-neon",
     "label": "Your frontend skill · v7.1 (Gemini 4 Neon)",
     "model": "Gemini 4 Neon",
@@ -51,7 +114,7 @@
     "label": "Upstream · Gemini 4 Neon (Gemini design skill)",
     "model": "Gemini 4 Neon",
     "reasoning": "high",
-    "source": null,
+    "source": "https://github.com/google-gemini/demolab",
     "revision": "upstream",
     "previewBase": "/preview/with-gemini-design-skill/gemini-4-neon",
     "iterations": [
