@@ -7,6 +7,7 @@ export interface LocalRun {
   reasoning: string;
   source: string | null;
   revision: string | null;
+  previewBase?: string;
   iterations: number[];
 }
 

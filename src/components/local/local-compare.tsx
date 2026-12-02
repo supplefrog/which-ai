@@ -74,7 +74,7 @@ export function LocalCompare({ runs, initialLeft, initialRight }: {
   function panel(side: "left" | "right", selection: Selection) {
     const run = runs.find((item) => item.condition === selection.condition);
     if (!run) return null;
-    const preview = `/local/preview/${run.condition}/${selection.iteration}`;
+    const preview = `${run.previewBase ?? `/local/preview/${run.condition}`}/${selection.iteration}`;
     const key = sampleKey(run, selection.iteration);
     return <section className={styles.panel} aria-label={`${side} comparison`}>
       <div className={styles.controls}>
@@ -107,7 +107,7 @@ export function LocalCompare({ runs, initialLeft, initialRight }: {
     <header className={styles.header}>
       <div><Link href="/" className={styles.back}>WhichAI gallery</Link>
         <h1>Your skill comparisons</h1>
-        <p>Five GPT-6.1 Sol designs per run at medium reasoning.</p></div>
+        <p>Five second-brain landing pages per run — compare fork skill runs side by side with upstream baselines.</p></div>
       <button type="button" onClick={exportNotes} className={styles.export}>Export your notes</button>
     </header>
     <details className={styles.brief}><summary>Shared brief</summary><p>{localPrompt}</p></details>

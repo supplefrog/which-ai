@@ -1,0 +1,317 @@
+.switcherRoot {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+
+.switcherRoot.dark {
+  color-scheme: dark;
+  --sw-bg: rgba(18, 23, 30, 0.94);
+  --sw-border: rgba(236, 240, 246, 0.18);
+  --sw-ink: #f1f4f8;
+  --sw-muted: #b0bac8;
+  --sw-active-bg: #f1f4f8;
+  --sw-active-ink: #10151c;
+  --sw-hover-bg: rgba(255, 255, 255, 0.1);
+  --sw-focus: #f4d084;
+  --sw-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.switcherRoot.light {
+  color-scheme: light;
+  --sw-bg: rgba(255, 255, 255, 0.95);
+  --sw-border: rgba(17, 24, 39, 0.16);
+  --sw-ink: #111827;
+  --sw-muted: #4b5563;
+  --sw-active-bg: #111827;
+  --sw-active-ink: #ffffff;
+  --sw-hover-bg: rgba(17, 24, 39, 0.07);
+  --sw-focus: #1d4ed8;
+  --sw-shadow: 0 10px 28px rgba(15, 23, 42, 0.14), 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+.switcherRoot * {
+  box-sizing: border-box;
+}
+
+.pillBar {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 999px;
+  background: var(--sw-bg);
+  border: 1px solid var(--sw-border);
+  box-shadow: var(--sw-shadow);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.indexButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px 0 8px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--sw-ink);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.indexButton:hover {
+  background: var(--sw-hover-bg);
+}
+
+.morphIcon {
+  flex-shrink: 0;
+}
+
+.morphVertical {
+  transform-origin: 7px 7px;
+  transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 180ms ease;
+}
+
+.morphVerticalClosed {
+  transform: scaleY(0);
+  opacity: 0;
+}
+
+.currentTag {
+  white-space: nowrap;
+}
+
+.divider {
+  width: 1px;
+  height: 16px;
+  background: var(--sw-border);
+  flex-shrink: 0;
+}
+
+.segments {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.segmentLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 6px;
+  border-radius: 999px;
+  color: var(--sw-muted);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 150ms ease, color 150ms ease, transform 120ms ease;
+}
+
+.segmentLink:hover {
+  background: var(--sw-hover-bg);
+  color: var(--sw-ink);
+}
+
+.segmentLink:active {
+  transform: scale(0.95);
+}
+
+.segmentActive,
+.segmentActive:hover {
+  background: var(--sw-active-bg);
+  color: var(--sw-active-ink);
+}
+
+.drawer {
+  width: 244px;
+  padding: 10px;
+  border-radius: 14px;
+  background: var(--sw-bg);
+  border: 1px solid var(--sw-border);
+  box-shadow: var(--sw-shadow);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  opacity: 0;
+  transform: translateY(8px) scale(0.97);
+  pointer-events: none;
+  visibility: hidden;
+  transition:
+    opacity 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    visibility 180ms ease;
+}
+
+.drawerOpen {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.drawerHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 2px 6px 8px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--sw-border);
+}
+
+.drawerTitle {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sw-ink);
+}
+
+.drawerSub {
+  font-size: 11px;
+  color: var(--sw-muted);
+}
+
+.drawerList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.drawerLink {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 8px;
+  border-radius: 9px;
+  text-decoration: none;
+  color: var(--sw-ink);
+  transition: background-color 140ms ease;
+}
+
+.drawerLink:hover {
+  background: var(--sw-hover-bg);
+}
+
+.drawerLinkActive,
+.drawerLinkActive:hover {
+  background: var(--sw-active-bg);
+  color: var(--sw-active-ink);
+}
+
+.drawerNum {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid currentColor;
+  opacity: 0.85;
+  flex-shrink: 0;
+}
+
+.drawerMeta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.drawerName {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.drawerConcept {
+  font-size: 11px;
+  line-height: 1.25;
+  opacity: 0.78;
+}
+
+.switcherRoot a:focus-visible,
+.switcherRoot button:focus-visible {
+  outline: 2px solid var(--sw-focus);
+  outline-offset: 2px;
+}
+
+.switcherRoot[data-input-modality="pointer"] a:focus,
+.switcherRoot[data-input-modality="pointer"] a:focus-visible,
+.switcherRoot[data-input-modality="pointer"] button:focus,
+.switcherRoot[data-input-modality="pointer"] button:focus-visible {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  .switcherRoot a:focus,
+  .switcherRoot a:focus-visible,
+  .switcherRoot button:focus,
+  .switcherRoot button:focus-visible {
+    outline: 2px solid Highlight !important;
+    outline-offset: 2px !important;
+  }
+}
+
+@media (pointer: coarse) {
+  .indexButton {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 12px;
+  }
+
+  .segmentLink {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .drawerLink {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 540px) {
+  .switcherRoot {
+    right: 10px;
+    bottom: 10px;
+    max-width: calc(100vw - 20px);
+  }
+
+  .currentTag {
+    display: none;
+  }
+
+  .indexButton {
+    padding: 0 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .switcherRoot *,
+  .drawer,
+  .morphVertical,
+  .segmentLink,
+  .indexButton,
+  .drawerLink {
+    transition: none;
+  }
+}

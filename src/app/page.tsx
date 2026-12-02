@@ -50,7 +50,7 @@ export default function HomePage() {
 
         <p className="mb-6 text-sm">
           <Link href="/local/compare" className="font-medium underline underline-offset-4 hover:text-[var(--gallery-accent)]">
-            Compare additional Sol 6.1 runs
+            Compare fork skill runs (Neon v7.1 &amp; Sol 6.1)
           </Link>
         </p>
 

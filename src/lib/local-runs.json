@@ -1,5 +1,68 @@
 [
   {
+    "condition": "local-personal-71-neon",
+    "label": "Your frontend skill · v7.1 (Gemini 4 Neon)",
+    "model": "Gemini 4 Neon",
+    "reasoning": "xhigh",
+    "source": "/local/source/local-personal-71-neon",
+    "revision": "f0a8b1b",
+    "iterations": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "condition": "upstream-neon-base",
+    "label": "Upstream Base · Gemini 4 Neon (no skill)",
+    "model": "Gemini 4 Neon",
+    "reasoning": "xhigh",
+    "source": null,
+    "revision": "upstream",
+    "previewBase": "/preview/without-design-skill/gemini-4-neon",
+    "iterations": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "condition": "upstream-neon-anthropic",
+    "label": "Upstream · Gemini 4 Neon (Anthropic skill)",
+    "model": "Gemini 4 Neon",
+    "reasoning": "xhigh",
+    "source": "https://github.com/anthropics/claude-code/tree/main/plugins/frontend-design",
+    "revision": "upstream",
+    "previewBase": "/preview/with-design-skill/gemini-4-neon",
+    "iterations": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "condition": "upstream-neon-gemini",
+    "label": "Upstream · Gemini 4 Neon (Gemini design skill)",
+    "model": "Gemini 4 Neon",
+    "reasoning": "high",
+    "source": null,
+    "revision": "upstream",
+    "previewBase": "/preview/with-gemini-design-skill/gemini-4-neon",
+    "iterations": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
     "condition": "local-addy",
     "label": "Addy Osmani frontend-ui-engineering",
     "model": "GPT-6.1 Sol",
